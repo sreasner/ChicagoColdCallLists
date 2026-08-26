@@ -1,0 +1,17 @@
+[build]
+  publish = "."
+
+[build.environment]
+  SITE_NAME = "DG Prospect Visits"
+
+# Long-cache the self-contained app
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Netlify redirect: SPA-safe, serve index
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
